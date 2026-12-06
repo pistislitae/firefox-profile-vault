@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Peluncur Firefox Profile Vault (berfungsi di source tree maupun di dalam Flatpak)."""
+
+from pathlib import Path
+import sys
+
+_here = Path(__file__).resolve().parent
+for candidate in (_here, Path("/app/lib/ffvault")):
+    if (candidate / "ffvault").is_dir():
+        if str(candidate) not in sys.path:
+            sys.path.insert(0, str(candidate))
+        break
+
+from ffvault.ui.app import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

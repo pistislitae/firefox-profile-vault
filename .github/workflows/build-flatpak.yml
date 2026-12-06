@@ -1,0 +1,57 @@
+name: Test & Build Flatpak
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run unit & integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Install Flatpak tooling & validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder desktop-file-utils appstream
+
+      - name: Validate desktop & AppStream metadata
+        run: |
+          desktop-file-validate data/io.github.firefoxprofilevault.App.desktop
+          appstreamcli validate --no-net data/io.github.firefoxprofilevault.App.metainfo.xml
+
+      - name: Add Flathub remote & install GNOME 50 SDK
+        run: |
+          flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak --user install -y --noninteractive flathub \
+            org.gnome.Platform/x86_64/50 org.gnome.Sdk/x86_64/50
+
+      - name: Build Flatpak bundle
+        run: ./build-flatpak.sh --skip-tests
+
+      - name: Upload Flatpak artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FirefoxProfileVault-flatpak
+          path: FirefoxProfileVault-v*-*.flatpak
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (on version tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: FirefoxProfileVault-v*-*.flatpak
+          generate_release_notes: true

@@ -1,0 +1,15 @@
+# Flatpak build artifacts & bundles (binaries are published via GitHub Releases)
+.flatpak-builder/
+_build/
+_repo/
+*.flatpak
+*.flatpak.tmp
+*.flatpak.new.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/

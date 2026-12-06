@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox Profile Vault
+GenericName=Backup & Restore Profil Firefox
+Comment=Cadangkan dan pulihkan profil Mozilla Firefox lintas distro (Native, Flatpak, Snap)
+Comment[id]=Cadangkan dan pulihkan profil Mozilla Firefox lintas distro (Native, Flatpak, Snap)
+Exec=firefox-profile-vault
+Icon=io.github.firefoxprofilevault.App
+Terminal=false
+Categories=Utility;Archiving;GTK;GNOME;
+Keywords=firefox;mozilla;profile;backup;restore;flatpak;profil;cadangkan;pulihkan;
+Keywords[id]=firefox;mozilla;profil;backup;restore;cadangkan;pulihkan;
+StartupNotify=true

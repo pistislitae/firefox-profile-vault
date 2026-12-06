@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.firefoxprofilevault.App</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Firefox Profile Vault</name>
+  <summary>Backup &amp; restore profil Mozilla Firefox lintas distro Linux</summary>
+
+  <developer id="io.github.pistislitae">
+    <name>pistislitae</name>
+  </developer>
+
+  <url type="homepage">https://github.com/pistislitae/firefox-profile-vault</url>
+  <url type="bugtracker">https://github.com/pistislitae/firefox-profile-vault/issues</url>
+
+  <description>
+    <p>
+      Firefox Profile Vault adalah aplikasi desktop (GTK4 / Libadwaita) yang dikemas sebagai
+      Flatpak untuk mencadangkan dan memulihkan profil Mozilla Firefox secara dinamis di semua
+      distribusi Linux tanpa menyimpan nama profil di dalam kode (tanpa hardcode).
+    </p>
+    <p>Fitur utama:</p>
+    <ul>
+      <li>Deteksi otomatis instalasi Firefox Native (~/.mozilla/firefox), Flatpak (~/.var/app/org.mozilla.firefox), Snap, dan XDG.</li>
+      <li>Membaca profiles.ini dan installs.ini secara langsung, termasuk profil dengan path absolut (IsRelative=0).</li>
+      <li>Pilih profil satu per satu atau "Pilih Semua" saat backup maupun restore.</li>
+      <li>Menentukan profil Default yang langsung aktif pada Firefox Native maupun Flatpak setelah restore.</li>
+      <li>Cadangan keamanan otomatis sebelum restore, mode Ganti atau Gabung, serta rollback otomatis jika terjadi kegagalan.</li>
+      <li>Melewati file lock &amp; cache opsional agar arsip ringkas dan bebas error "Firefox is already running".</li>
+      <li>Kompatibel dengan arsip .tar.gz dari skrip backup-firefox-dynamic.sh.</li>
+      <li>Validasi keamanan arsip terhadap path traversal dan symlink berbahaya.</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.firefoxprofilevault.App.desktop</launchable>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/pistislitae/firefox-profile-vault/main/screenshots/01-home.png</image>
+      <caption>Beranda dengan deteksi otomatis instalasi Firefox Native, Flatpak, dan Snap</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/pistislitae/firefox-profile-vault/main/screenshots/02-backup-selected.png</image>
+      <caption>Pilih profil satu per satu atau Pilih Semua serta tentukan profil Default saat backup</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/pistislitae/firefox-profile-vault/main/screenshots/04-restore-ready.png</image>
+      <caption>Pemulihan profil dari arsip .tar.gz dengan cadangan keamanan otomatis</caption>
+    </screenshot>
+  </screenshots>
+
+  <provides>
+    <binary>firefox-profile-vault</binary>
+  </provides>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-06">
+      <url type="details">https://github.com/pistislitae/firefox-profile-vault/releases/tag/v1.0.0</url>
+      <description>
+        <p>Rilis perdana Firefox Profile Vault.</p>
+        <ul>
+          <li>Antarmuka modern GTK4 / Libadwaita berbahasa Indonesia.</li>
+          <li>Backup &amp; restore transaksional dengan cadangan keamanan otomatis.</li>
+          <li>Dukungan penuh Firefox Native, Flatpak, Snap, dan folder kustom.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

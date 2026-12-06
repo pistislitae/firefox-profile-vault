@@ -1,0 +1,63 @@
+{
+    "id": "io.github.firefoxprofilevault.App",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "50",
+    "sdk": "org.gnome.Sdk",
+    "command": "firefox-profile-vault",
+    "appstream-compose": false,
+    "finish-args": [
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri",
+        "--filesystem=~/.mozilla",
+        "--filesystem=~/.config/mozilla",
+        "--filesystem=~/.var/app/org.mozilla.firefox",
+        "--filesystem=~/snap/firefox",
+        "--filesystem=xdg-download",
+        "--filesystem=xdg-documents",
+        "--talk-name=org.freedesktop.Flatpak"
+    ],
+    "cleanup": [
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gtk-doc",
+        "/share/man",
+        "*.la",
+        "*.a"
+    ],
+    "modules": [
+        {
+            "name": "firefox-profile-vault",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 src/firefox-profile-vault /app/bin/firefox-profile-vault",
+                "mkdir -p /app/lib/ffvault",
+                "cp -r src/ffvault /app/lib/ffvault/ffvault",
+                "find /app/lib/ffvault -type d -name __pycache__ -prune -exec rm -rf {} +",
+                "find /app/lib/ffvault -type f -name '*.py[co]' -delete",
+                "install -Dm644 data/io.github.firefoxprofilevault.App.desktop /app/share/applications/io.github.firefoxprofilevault.App.desktop",
+                "install -Dm644 data/io.github.firefoxprofilevault.App.metainfo.xml /app/share/metainfo/io.github.firefoxprofilevault.App.metainfo.xml",
+                "install -Dm644 data/io.github.firefoxprofilevault.App.svg /app/share/icons/hicolor/scalable/apps/io.github.firefoxprofilevault.App.svg"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": ".",
+                    "skip": [
+                        ".flatpak-builder",
+                        ".github",
+                        ".git",
+                        "_build",
+                        "_repo",
+                        "tests",
+                        "screenshots",
+                        "__pycache__"
+                    ]
+                }
+            ]
+        }
+    ]
+}
